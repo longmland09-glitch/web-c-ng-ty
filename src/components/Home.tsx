@@ -33,14 +33,13 @@ export default function Home({ locale }: { locale: Locale }) {
           <RemoteImg className="hero-bg" src={banners.equipment} alt="" aria-hidden="true" loading="eager" />
           <div className="wrap hero-grid">
             <div className="hero-copy">
-              <p className="eyebrow">{t.hero.kicker}</p>
               <h1 id="hero-title" data-reveal>
                 <span>{t.hero.title1}</span>
                 <span className="accent">{t.hero.title2}</span>
               </h1>
               <p className="lead">{t.hero.lead}</p>
               <div className="actions">
-                <a className="btn btn-primary" href="#rfq">
+                <a className="btn btn-primary btn-star" href="#rfq">
                   {t.hero.cta}
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14" /></svg>
                 </a>
@@ -90,8 +89,7 @@ export default function Home({ locale }: { locale: Locale }) {
         <section id="capabilities" className="section" aria-labelledby="cap-title">
           <div className="wrap">
             <header className="sec-head">
-              <p className="eyebrow">{t.services.label}</p>
-              <h2 id="cap-title" data-reveal>{t.services.title}</h2>
+              <h2 id="cap-title">{t.services.title}</h2>
               <p>{t.services.intro}</p>
             </header>
             <ul className="tiles">
@@ -104,11 +102,11 @@ export default function Home({ locale }: { locale: Locale }) {
                 </li>
               ))}
             </ul>
-            <ol className="services">
+            <ul className="services">
               {t.services.items.map((s) => (
                 <li key={s}>{s}</li>
               ))}
-            </ol>
+            </ul>
           </div>
         </section>
 
@@ -117,8 +115,7 @@ export default function Home({ locale }: { locale: Locale }) {
           <RemoteImg className="rfq-bg" src={banners.home} alt="" aria-hidden="true" />
           <div className="wrap rfq-grid">
             <header className="sec-head rfq-head">
-              <p className="eyebrow">{t.rfq.label}</p>
-              <h2 id="rfq-title" data-reveal>{t.rfq.title}</h2>
+              <h2 id="rfq-title">{t.rfq.title}</h2>
               <p>{t.rfq.intro}</p>
               <ul className="formats" aria-label={t.rfq.accepted}>
                 {[".STEP", ".IGES", ".DXF", ".DWG", ".PDF"].map((f) => (
@@ -134,8 +131,7 @@ export default function Home({ locale }: { locale: Locale }) {
         <section id="machinery" className="section" aria-labelledby="mach-title">
           <div className="wrap">
             <header className="sec-head">
-              <p className="eyebrow">{t.machinery.label}</p>
-              <h2 id="mach-title" data-reveal>{t.machinery.title}</h2>
+              <h2 id="mach-title">{t.machinery.title}</h2>
               <p>{t.machinery.intro}</p>
             </header>
             <Machinery t={t.machinery} cases={t.cases} captions={t.captions} />
@@ -146,8 +142,7 @@ export default function Home({ locale }: { locale: Locale }) {
         <section id="cases" className="section" aria-labelledby="cases-title">
           <div className="wrap">
             <header className="sec-head">
-              <p className="eyebrow">{t.cases.label}</p>
-              <h2 id="cases-title" data-reveal>{t.cases.title}</h2>
+              <h2 id="cases-title">{t.cases.title}</h2>
               <p>{t.cases.intro}</p>
             </header>
             <Cases t={t.cases} captions={t.captions} />
@@ -158,8 +153,7 @@ export default function Home({ locale }: { locale: Locale }) {
         <section id="design3d" className="section design-section" aria-labelledby="d3-title">
           <div className="wrap">
             <header className="sec-head">
-              <p className="eyebrow">{t.design.label}</p>
-              <h2 id="d3-title" data-reveal>{t.design.title}</h2>
+              <h2 id="d3-title">{t.design.title}</h2>
               <p>{t.design.intro}</p>
             </header>
             <Design3D t={t.design} />
@@ -170,8 +164,7 @@ export default function Home({ locale }: { locale: Locale }) {
         <section id="about" className="section about" aria-labelledby="about-title">
           <div className="wrap about-grid">
             <div>
-              <p className="eyebrow">{t.about.label}</p>
-              <h2 id="about-title" data-reveal>{t.about.title}</h2>
+              <h2 id="about-title">{t.about.title}</h2>
               {t.about.body.map((p) => (
                 <p key={p} className="about-p">
                   {p}
@@ -206,11 +199,9 @@ export default function Home({ locale }: { locale: Locale }) {
         {/* ───── Contact ───── */}
         <section id="contact" className="section contact" aria-labelledby="contact-title">
           <RemoteImg className="contact-bg" src={banners.contact} alt="" aria-hidden="true" />
-          <span className="grid-scan" aria-hidden="true" />
           <div className="wrap contact-grid">
             <div>
-              <p className="eyebrow">{t.contact.label}</p>
-              <h2 id="contact-title" data-reveal>{t.contact.title}</h2>
+              <h2 id="contact-title">{t.contact.title}</h2>
               <dl className="contact-list">
                 <div>
                   <dt>{t.contact.address}</dt>
@@ -244,13 +235,21 @@ export default function Home({ locale }: { locale: Locale }) {
                 </div>
               </dl>
             </div>
-            <div className="map glow-frame">
+            <div className="map">
               <iframe
                 title={t.contact.map}
                 src={`https://www.google.com/maps?q=${encodeURIComponent(company.mapQuery)}&output=embed`}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
+              <a
+                className="map-link"
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.mapQuery)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t.contact.openMap}
+              </a>
             </div>
           </div>
         </section>
