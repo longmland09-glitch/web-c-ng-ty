@@ -1,7 +1,7 @@
 # Xinmiao International — Website
 
 Website cho 芯淼國際股份有限公司 (Xinmiao International Co., Ltd.), Cao Hùng, Đài Loan.
-Bốn ngôn ngữ: English (`/`), 繁體中文 (`/zh-tw/`), 日本語 (`/ja/`), Tiếng Việt (`/vi/`).
+Bốn ngôn ngữ: 繁體中文 (`/`, mặc định), English (`/en/`), 日本語 (`/ja/`), Tiếng Việt (`/vi/`). Link cũ `/zh-tw/` tự chuyển về `/`.
 
 Next.js 16 + React 19 + Three.js. Triển khai trên Vercel.
 

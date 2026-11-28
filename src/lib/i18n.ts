@@ -1,6 +1,7 @@
-export const locales = ["en", "zh-tw", "ja", "vi"] as const;
+export const locales = ["zh-tw", "en", "ja", "vi"] as const;
 export type Locale = (typeof locales)[number];
-export const defaultLocale: Locale = "en";
+/** Primary audience reads Traditional Chinese (semiconductor plants in Taiwan). */
+export const defaultLocale: Locale = "zh-tw";
 export const prefixedLocales = locales.filter((l) => l !== defaultLocale);
 
 export const htmlLang: Record<Locale, string> = { en: "en", "zh-tw": "zh-Hant-TW", ja: "ja", vi: "vi" };
@@ -43,6 +44,7 @@ const en = {
     title2: "semiconductor & automation lines",
     lead: "Xinmiao International machines IC/SMT carriers, vacuum nozzles, magazines, dies and wire-cut parts, and builds custom automation, from our plant in Kaohsiung, Taiwan.",
     cta: "Upload drawing for a quote",
+    ctaProof: "See parts we have made",
     secondary: "View machinery",
     controls: { rotate: "Auto-rotate", wireframe: "Wireframe", section: "Section view" },
     viewerLabel: "e-750A machining centre milling a vacuum base: facing, then the X suction groove",
@@ -280,6 +282,7 @@ const zhTW: Dict = {
     title2: "打造精密零件",
     lead: "芯淼國際位於高雄大寮，專精 IC/SMT 載具、真空吸嘴、magazine 料盒、沖壓模具與線切割零件加工，並設計製造客製化自動化設備。",
     cta: "上傳圖檔詢價",
+    ctaProof: "查看加工實績",
     secondary: "查看設備",
     controls: { rotate: "自動旋轉", wireframe: "線框", section: "剖面檢視" },
     viewerLabel: "e-750A 綜合加工機銑削真空吸座：先面銑，再銑 X 形吸氣溝",
@@ -514,6 +517,7 @@ const ja: Dict = {
     title2: "精密部品",
     lead: "芯淼國際は台湾・高雄の工場で、IC/SMT キャリア、真空吸着ノズル、マガジン、プレス金型、ワイヤーカット部品を加工し、専用自動化設備も設計・製作しています。",
     cta: "図面をアップロードして見積",
+    ctaProof: "加工実績を見る",
     secondary: "設備を見る",
     controls: { rotate: "自動回転", wireframe: "ワイヤーフレーム", section: "断面表示" },
     viewerLabel: "e-750A マシニングセンタで真空吸着ベースを加工：正面フライス後にX字吸引溝",
@@ -748,6 +752,7 @@ const vi: Dict = {
     title2: "dây chuyền bán dẫn & tự động hóa",
     lead: "Xinmiao International gia công đồ gá IC/SMT, đầu hút chân không, hộp magazine, khuôn dập và chi tiết cắt dây, đồng thời chế tạo thiết bị tự động hóa theo yêu cầu, tại nhà xưởng ở Cao Hùng, Đài Loan.",
     cta: "Tải bản vẽ nhận báo giá",
+    ctaProof: "Xem sản phẩm đã làm",
     secondary: "Xem máy móc",
     controls: { rotate: "Tự xoay", wireframe: "Khung dây", section: "Mặt cắt" },
     viewerLabel: "Máy e-750A phay đế hút chân không: phay mặt, rồi phay rãnh hút chữ X",

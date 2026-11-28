@@ -29,11 +29,11 @@ export default function Header({ locale, t }: { locale: Locale; t: Dict }) {
   }, [open]);
 
   const items = [
+    ["#cases", t.nav.cases],
+    ["#machinery", t.nav.machinery],
+    ["#design3d", t.nav.design],
     ["#capabilities", t.nav.services],
     ["#rfq", t.nav.rfq],
-    ["#machinery", t.nav.machinery],
-    ["#cases", t.nav.cases],
-    ["#design3d", t.nav.design],
     ["#about", t.nav.about],
     ["#contact", t.nav.contact],
   ] as const;

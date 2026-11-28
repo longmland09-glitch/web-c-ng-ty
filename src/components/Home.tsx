@@ -39,12 +39,13 @@ export default function Home({ locale }: { locale: Locale }) {
               </h1>
               <p className="lead">{t.hero.lead}</p>
               <div className="actions">
-                <a className="btn btn-primary btn-star" href="#rfq">
+                <a className="btn btn-primary btn-star" href="#cases">
+                  {t.hero.ctaProof}
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+                </a>
+                <a className="btn btn-ghost" href="#rfq">
                   {t.hero.cta}
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14" /></svg>
-                </a>
-                <a className="btn btn-ghost" href="#machinery">
-                  {t.hero.secondary}
                 </a>
               </div>
             </div>
@@ -82,6 +83,39 @@ export default function Home({ locale }: { locale: Locale }) {
               </div>
               <p className="sr-only">Mitsubishi Electric, Keyence, Goanwin, Dowell, 晏陽, 歐群</p>
             </div>
+          </div>
+        </section>
+
+        {/* ───── Case studies ───── */}
+        <section id="cases" className="section" aria-labelledby="cases-title">
+          <div className="wrap">
+            <header className="sec-head">
+              <h2 id="cases-title">{t.cases.title}</h2>
+              <p>{t.cases.intro}</p>
+            </header>
+            <Cases t={t.cases} captions={t.captions} />
+          </div>
+        </section>
+
+        {/* ───── Machinery ───── */}
+        <section id="machinery" className="section" aria-labelledby="mach-title">
+          <div className="wrap">
+            <header className="sec-head">
+              <h2 id="mach-title">{t.machinery.title}</h2>
+              <p>{t.machinery.intro}</p>
+            </header>
+            <Machinery t={t.machinery} cases={t.cases} captions={t.captions} />
+          </div>
+        </section>
+
+        {/* ───── 3D design ───── */}
+        <section id="design3d" className="section design-section" aria-labelledby="d3-title">
+          <div className="wrap">
+            <header className="sec-head">
+              <h2 id="d3-title">{t.design.title}</h2>
+              <p>{t.design.intro}</p>
+            </header>
+            <Design3D t={t.design} />
           </div>
         </section>
 
@@ -124,39 +158,6 @@ export default function Home({ locale }: { locale: Locale }) {
               </ul>
             </header>
             <RfqForm t={t.rfq} locale={locale} />
-          </div>
-        </section>
-
-        {/* ───── Machinery ───── */}
-        <section id="machinery" className="section" aria-labelledby="mach-title">
-          <div className="wrap">
-            <header className="sec-head">
-              <h2 id="mach-title">{t.machinery.title}</h2>
-              <p>{t.machinery.intro}</p>
-            </header>
-            <Machinery t={t.machinery} cases={t.cases} captions={t.captions} />
-          </div>
-        </section>
-
-        {/* ───── Case studies ───── */}
-        <section id="cases" className="section" aria-labelledby="cases-title">
-          <div className="wrap">
-            <header className="sec-head">
-              <h2 id="cases-title">{t.cases.title}</h2>
-              <p>{t.cases.intro}</p>
-            </header>
-            <Cases t={t.cases} captions={t.captions} />
-          </div>
-        </section>
-
-        {/* ───── 3D design ───── */}
-        <section id="design3d" className="section design-section" aria-labelledby="d3-title">
-          <div className="wrap">
-            <header className="sec-head">
-              <h2 id="d3-title">{t.design.title}</h2>
-              <p>{t.design.intro}</p>
-            </header>
-            <Design3D t={t.design} />
           </div>
         </section>
 
