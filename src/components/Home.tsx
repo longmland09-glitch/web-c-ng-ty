@@ -11,6 +11,7 @@ import RemoteImg from "./RemoteImg";
 import RfqForm from "./RfqForm";
 import Fx from "./fx/Fx";
 import Backdrop from "./fx/Backdrop";
+import ProcessBackdrop from "./fx/ProcessBackdrop";
 import CopyButton from "./fx/CopyButton";
 
 const photo = (id: string, i = 0) => machines.find((m) => m.id === id)!.photos[i].src;
@@ -27,12 +28,12 @@ export default function Home({ locale }: { locale: Locale }) {
 
   return (
     <>
+      <ProcessBackdrop />
       <Backdrop />
       <Header locale={locale} t={t} />
       <main id="main">
         {/* ───── Hero ───── */}
         <section className="hero" aria-labelledby="hero-title">
-          <RemoteImg className="hero-bg" src={banners.equipment} alt="" aria-hidden="true" loading="eager" />
           <div className="wrap hero-grid">
             <div className="hero-copy">
               <h1 id="hero-title" data-reveal>
@@ -148,7 +149,6 @@ export default function Home({ locale }: { locale: Locale }) {
 
         {/* ───── RFQ ───── */}
         <section id="rfq" className="section rfq-section" aria-labelledby="rfq-title">
-          <RemoteImg className="rfq-bg" src={banners.home} alt="" aria-hidden="true" />
           <div className="wrap rfq-grid">
             <header className="sec-head rfq-head">
               <h2 id="rfq-title">{t.rfq.title}</h2>
@@ -201,7 +201,6 @@ export default function Home({ locale }: { locale: Locale }) {
 
         {/* ───── Contact ───── */}
         <section id="contact" className="section contact" aria-labelledby="contact-title">
-          <RemoteImg className="contact-bg" src={banners.contact} alt="" aria-hidden="true" />
           <div className="wrap contact-grid">
             <div>
               <h2 id="contact-title">{t.contact.title}</h2>

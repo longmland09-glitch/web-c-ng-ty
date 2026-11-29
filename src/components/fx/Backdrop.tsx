@@ -55,8 +55,7 @@ export default function Backdrop() {
 
     const draw = (t: number) => {
       ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = "#111214";
-      ctx.fillRect(0, 0, w, h);
+      ctx.clearRect(0, 0, w, h);
       ctx.globalCompositeOperation = "lighter";
 
       // 1. molten glow fields on slow Lissajous paths

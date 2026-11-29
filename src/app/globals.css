@@ -372,8 +372,8 @@ svg {
   inset: 0;
   z-index: -1;
   background: radial-gradient(70% 70% at 75% 40%, rgba(255, 138, 31, 0.16), transparent 60%),
-    linear-gradient(90deg, rgba(17, 18, 20, 0.82) 0%, rgba(17, 18, 20, 0.55) 45%, rgba(17, 18, 20, 0.2) 100%),
-    linear-gradient(180deg, transparent 70%, rgba(17, 18, 20, 0.6));
+    linear-gradient(90deg, rgba(17, 18, 20, 0.35) 0%, transparent 50%),
+    linear-gradient(180deg, transparent 75%, rgba(17, 18, 20, 0.45));
 }
 .hero-grid {
   display: grid;
@@ -663,7 +663,7 @@ section[id] {
 
 /* ───────── RFQ ───────── */
 .rfq-section {
-  background: rgba(22, 24, 27, 0.55);
+  background: rgba(22, 24, 27, 0.32);
   border-block: 1px solid var(--line);
   overflow: hidden;
   isolation: isolate;
@@ -1319,7 +1319,7 @@ li.file-total[data-over] {
 
 /* ───────── About ───────── */
 .about {
-  background: rgba(22, 24, 27, 0.55);
+  background: rgba(22, 24, 27, 0.32);
   border-top: 1px solid var(--line);
 }
 .about-grid {
@@ -1611,7 +1611,7 @@ li.file-total[data-over] {
 
 /* ───────── 3D design & modelling ───────── */
 .design-section {
-  background: rgba(22, 24, 27, 0.55);
+  background: rgba(22, 24, 27, 0.32);
   border-block: 1px solid var(--line);
 }
 .d3-tabs {
@@ -2141,5 +2141,49 @@ body::after {
   .hero-grid > .viewer3d::after,
   .section::before {
     animation: none;
+  }
+}
+
+/* ═════════ Process photos behind the page, one per section ═════════ */
+.process-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -11;
+  overflow: hidden;
+  background: #111214;
+  pointer-events: none;
+}
+.process-bg img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  filter: saturate(0.85) contrast(1.08) brightness(0.9);
+  transform: scale(1.12);
+  transition: opacity 1.2s var(--ease), transform 9s linear;
+}
+.process-bg img[data-on] {
+  opacity: 0.72;
+  transform: scale(1);
+}
+/* darken toward the text side so copy stays readable */
+.process-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(17, 18, 20, 0.8) 0%, rgba(17, 18, 20, 0.45) 45%, rgba(17, 18, 20, 0.22) 100%),
+    linear-gradient(180deg, rgba(17, 18, 20, 0.35), rgba(17, 18, 20, 0.15) 40%, rgba(17, 18, 20, 0.55));
+}
+@media (max-width: 760px) {
+  .process-bg::after {
+    background: rgba(17, 18, 20, 0.66);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .process-bg img {
+    transition: none;
+    transform: none;
   }
 }
