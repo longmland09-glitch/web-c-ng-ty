@@ -1,6 +1,6 @@
 import type { Locale } from "@/lib/i18n";
 import { dictionaries } from "@/lib/i18n";
-import { banners, company, history, machines } from "@/lib/data";
+import { company, history, machines } from "@/lib/data";
 import Cases from "./Cases";
 import Design3D from "./Design3D";
 import Footer from "./Footer";
@@ -181,9 +181,10 @@ export default function Home({ locale }: { locale: Locale }) {
               </ul>
             </div>
             <div className="about-media">
-              <RemoteImg src={banners.about} alt={company.nameEn} />
-              <RemoteImg src={banners.products} alt="" />
-              <RemoteImg src={banners.news} alt="" />
+              {/* e-1800 + wire EDM composited onto the shop floor; the two lower photos are from Unsplash (free licence) */}
+              <RemoteImg src="/images/about-machines.webp" alt={company.nameEn} />
+              <RemoteImg src="/images/products-pcb.webp" alt="" />
+              <RemoteImg src="/images/shop-sparks.webp" alt="" />
             </div>
           </div>
           <div className="wrap">

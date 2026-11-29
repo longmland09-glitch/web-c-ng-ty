@@ -2,7 +2,10 @@
 
 import { useState } from "react";
 import type { Dict } from "@/lib/i18n";
-import { products, type Industry } from "@/lib/data";
+import { products as allProducts, type Industry } from "@/lib/data";
+
+// cases without a photo are hidden until a real photo exists
+const products = allProducts.filter((p) => p.photos.length > 0);
 import Gallery from "./Gallery";
 import RemoteImg from "./RemoteImg";
 

@@ -51,3 +51,9 @@ Website cũ không công bố các thông tin sau, nên trang **chưa hiển th�
 - [ ] Số máy của máy dập, xung điện tạo hình, thiết bị kiểm tra (đang ghi "—").
 - [ ] Ảnh studio và video 4K cảnh tia lửa EDM / phay 5 trục (nếu quay được, có thể thay hoặc bổ sung cho mô hình 3D).
 - [ ] Ảnh khuôn dập (hiện chưa có).
+
+## Photo credits
+
+- `public/images/products-pcb.webp`: photo by Alexandre Debiève on Unsplash (Unsplash License), https://unsplash.com/photos/FO7JIlwjOtU
+- `public/images/shop-sparks.webp`: Unsplash photo `1504917595217-d4dc5ebe6122` (Unsplash License)
+- `public/images/about-machines.webp`: the company's e-1800 / wire EDM image composited onto the shop-floor photo from `drill-edm.webp`
