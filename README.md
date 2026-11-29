@@ -54,6 +54,6 @@ Website cũ không công bố các thông tin sau, nên trang **chưa hiển th�
 
 ## Photo credits
 
-- `public/images/products-pcb.webp`: photo by Alexandre Debiève on Unsplash (Unsplash License), https://unsplash.com/photos/FO7JIlwjOtU
+- `public/images/products-pcb.webp`: Unsplash photo `1518770660439-4636190af475` (Unsplash License)
 - `public/images/shop-sparks.webp`: Unsplash photo `1504917595217-d4dc5ebe6122` (Unsplash License)
 - `public/images/about-machines.webp`: the company's e-1800 / wire EDM image composited onto the shop-floor photo from `drill-edm.webp`
