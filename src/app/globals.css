@@ -372,8 +372,8 @@ svg {
   inset: 0;
   z-index: -1;
   background: radial-gradient(70% 70% at 75% 40%, rgba(255, 138, 31, 0.16), transparent 60%),
-    linear-gradient(90deg, var(--bg) 0%, rgba(17, 18, 20, 0.85) 45%, rgba(17, 18, 20, 0.5) 100%),
-    linear-gradient(180deg, transparent 60%, var(--bg));
+    linear-gradient(90deg, rgba(17, 18, 20, 0.82) 0%, rgba(17, 18, 20, 0.55) 45%, rgba(17, 18, 20, 0.2) 100%),
+    linear-gradient(180deg, transparent 70%, rgba(17, 18, 20, 0.6));
 }
 .hero-grid {
   display: grid;
@@ -663,7 +663,7 @@ section[id] {
 
 /* ───────── RFQ ───────── */
 .rfq-section {
-  background: var(--bg-2);
+  background: rgba(22, 24, 27, 0.55);
   border-block: 1px solid var(--line);
   overflow: hidden;
   isolation: isolate;
@@ -1319,7 +1319,7 @@ li.file-total[data-over] {
 
 /* ───────── About ───────── */
 .about {
-  background: var(--bg-2);
+  background: rgba(22, 24, 27, 0.55);
   border-top: 1px solid var(--line);
 }
 .about-grid {
@@ -1611,7 +1611,7 @@ li.file-total[data-over] {
 
 /* ───────── 3D design & modelling ───────── */
 .design-section {
-  background: var(--bg-2);
+  background: rgba(22, 24, 27, 0.55);
   border-block: 1px solid var(--line);
 }
 .d3-tabs {
@@ -2053,4 +2053,93 @@ textarea {
 .map-link:hover {
   border-color: var(--accent);
   color: var(--accent-2);
+}
+
+/* ═════════ Animated site background ═════════ */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+body {
+  background: #111214;
+  isolation: isolate;
+}
+main,
+.header,
+.footer {
+  position: relative;
+}
+/* film grain over everything for depth (static, cheap) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* hero: light running around the 3D viewer frame + pulsing glow */
+.hero-grid > .viewer3d {
+  position: relative;
+  animation: halo 5s ease-in-out infinite;
+}
+.hero-grid > .viewer3d::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  background: conic-gradient(from var(--angle), transparent 0 60%, rgba(255, 138, 31, 0.95) 74%, #ffe2b8 80%, transparent 92%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: spin-angle 6s linear infinite;
+}
+@keyframes halo {
+  50% {
+    box-shadow: 0 30px 120px -20px rgba(255, 138, 31, 0.55), 0 0 0 1px rgba(255, 138, 31, 0.25);
+  }
+}
+/* section separators: a light that sweeps along the top edge */
+.section {
+  position: relative;
+}
+.section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 138, 31, 0.9), rgba(255, 220, 170, 0.9), transparent) -40% 0 / 40% 100% no-repeat, var(--line);
+  animation: sweep 7s linear infinite;
+}
+@keyframes sweep {
+  to {
+    background-position: 140% 0, 0 0;
+  }
+}
+/* cards float on frosted glass so the moving background reads through */
+.case-card,
+.show-open,
+.rfq,
+.d3-stage,
+.mach-table,
+.tile {
+  background-color: rgba(27, 30, 34, 0.72);
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-grid > .viewer3d,
+  .hero-grid > .viewer3d::after,
+  .section::before {
+    animation: none;
+  }
 }

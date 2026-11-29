@@ -10,6 +10,7 @@ import Machinery from "./Machinery";
 import RemoteImg from "./RemoteImg";
 import RfqForm from "./RfqForm";
 import Fx from "./fx/Fx";
+import Backdrop from "./fx/Backdrop";
 import CopyButton from "./fx/CopyButton";
 
 const photo = (id: string, i = 0) => machines.find((m) => m.id === id)!.photos[i].src;
@@ -26,6 +27,7 @@ export default function Home({ locale }: { locale: Locale }) {
 
   return (
     <>
+      <Backdrop />
       <Header locale={locale} t={t} />
       <main id="main">
         {/* ───── Hero ───── */}
