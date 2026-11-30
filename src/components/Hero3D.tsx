@@ -6,15 +6,15 @@ import HeroMill3D from "./HeroMill3D";
 import HeroWire3D from "./HeroWire3D";
 
 /**
- * Hero 3D viewer with two machine models: the wire EDM and the e-750A machining centre.
+ * Hero 3D viewer with two machine models: the e-750A machining centre (shown first) and the wire EDM.
  * Only the selected model is mounted, so a single WebGL context runs at a time.
  */
 export default function Hero3D({ t }: { t: Dict["hero"] }) {
-  const [model, setModel] = useState<"wire" | "mill">("wire");
+  const [model, setModel] = useState<"wire" | "mill">("mill");
   return (
     <div className="hero-models">
       <div className="model-tabs" role="group" aria-label={t.models.label}>
-        {(["wire", "mill"] as const).map((m) => (
+        {(["mill", "wire"] as const).map((m) => (
           <button key={m} type="button" aria-pressed={model === m} onClick={() => setModel(m)}>
             {t.models[m]}
           </button>
