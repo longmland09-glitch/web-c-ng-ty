@@ -5,7 +5,8 @@ import type { Dict, Locale } from "@/lib/i18n";
 import { base, htmlLang, localeLabel, locales } from "@/lib/i18n";
 import { company } from "@/lib/data";
 
-export default function Header({ locale, t }: { locale: Locale; t: Dict }) {
+/** `home` prefixes the in-page anchors, e.g. "/" when the header sits on a sub-page. */
+export default function Header({ locale, t, home = "" }: { locale: Locale; t: Dict; home?: string }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [logoOk, setLogoOk] = useState(true);
@@ -29,14 +30,14 @@ export default function Header({ locale, t }: { locale: Locale; t: Dict }) {
   }, [open]);
 
   const items = [
-    ["#cases", t.nav.cases],
-    ["#machinery", t.nav.machinery],
-    ["#design3d", t.nav.design],
-    ["#capabilities", t.nav.services],
-    ["#rfq", t.nav.rfq],
-    ["#about", t.nav.about],
-    ["#contact", t.nav.contact],
-  ] as const;
+    [home + "#cases", t.nav.cases],
+    [home + "#machinery", t.nav.machinery],
+    [home + "#design3d", t.nav.design],
+    [home + "#capabilities", t.nav.services],
+    [home + "#rfq", t.nav.rfq],
+    [home + "#about", t.nav.about],
+    [home + "#contact", t.nav.contact],
+  ];
 
   const langs = (
     <nav className="langs" aria-label={t.nav.language}>
@@ -75,7 +76,7 @@ export default function Header({ locale, t }: { locale: Locale; t: Dict }) {
         </nav>
         <div className="header-actions">
           <div className="desk">{langs}</div>
-          <a className="btn btn-primary btn-sm desk" href="#rfq">
+          <a className="btn btn-primary btn-sm desk" href={home + "#rfq"}>
             {t.nav.quote}
           </a>
           <button
@@ -102,7 +103,7 @@ export default function Header({ locale, t }: { locale: Locale; t: Dict }) {
             ))}
           </nav>
           {langs}
-          <a className="btn btn-primary" href="#rfq" onClick={() => setOpen(false)}>
+          <a className="btn btn-primary" href={home + "#rfq"} onClick={() => setOpen(false)}>
             {t.nav.quote}
           </a>
         </div>

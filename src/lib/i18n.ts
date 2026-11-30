@@ -258,7 +258,7 @@ export type Dict = typeof en;
 
 const zhTW: Dict = {
   meta: {
-    title: "芯淼國際 — 線切割、CNC 加工與半導體治具｜高雄大寮",
+    title: "芯淼國際｜高雄 CNC 精密加工、線切割與半導體治具",
     description:
       "精密線切割、CNC 銑床、細孔放電與成形放電加工，生產 IC/SMT 載具、真空吸嘴、magazine 料盒、沖壓模具與客製化自動化設備。高雄廠區擁有 34 台線切割與 27 台 CNC 銑床。上傳 STEP、IGES、DXF 圖檔即可詢價。",
   },

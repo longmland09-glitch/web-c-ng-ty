@@ -1,0 +1,19 @@
+# 芯淼國際股份有限公司 Xinmiao International Co., Ltd.
+
+> 位於台灣高雄市大寮區的精密加工與客製化設備廠，成立於 2020 年。提供 CNC 銑床、線切割、CNC 細孔放電、CNC 成形放電、磨床與沖壓加工；設計製作 IC／SMT 載具、迴焊治具、真空吸盤與吸嘴、MAGAZINE 料盒、BOAT、CARRIER、COVER、沖壓模具；並製作客製化自動化設備（高壓清洗機、乾冰噴塗機、AI 防水手臂、自動量測與檢測裝置、PP 台車）。
+> Precision machining shop in Daliao, Kaohsiung, Taiwan (founded 2020): wire EDM, CNC milling, small-hole and sinker EDM, grinding and stamping; IC/SMT carriers, reflow fixtures, vacuum plates and nozzles, magazines; custom automation equipment.
+
+## 基本資料
+- 地址：831 高雄市大寮區江山路95之6號
+- 電話：07-7815377（+886-7-781-5377）；傳真：07-7818071
+- 電子郵件：xm@xmit.com.tw
+- 服務時間：週一至週五 08:00–18:00
+- 設備：34 台線切割機、27 台 CNC 銑床、7 台細孔放電機、成形放電機、磨床、110 噸沖床、Keyence VR-6000 3D 光學輪廓量測儀
+- 詢價：接受 STEP、IGES、DXF、DWG、PDF 圖檔，請附材料、數量、公差、表面要求與交期
+
+## 主要頁面
+- [首頁（繁體中文）](https://web-c-ng-ty.vercel.app/): 產品實績、公司設備、3D 設計、線上 3D 詢價、公司簡介與聯絡方式
+- [高雄 CNC 精密加工與客製化治具解決方案](https://web-c-ng-ty.vercel.app/cnc-machining-kaohsiung/): 服務說明、選擇加工廠的評估要點、服務總覽與常見問題
+- [English](https://web-c-ng-ty.vercel.app/en/)
+- [日本語](https://web-c-ng-ty.vercel.app/ja/)
+- [Tiếng Việt](https://web-c-ng-ty.vercel.app/vi/)

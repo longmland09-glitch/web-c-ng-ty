@@ -4,7 +4,7 @@ import { base, dictionaries, htmlLang, locales } from "./i18n";
 import { banners } from "./data";
 
 /** Set SITE_URL on the host (e.g. https://www.xinmiao.com.tw) for absolute canonical URLs. */
-const siteUrl = process.env.SITE_URL || "https://web-c-ng-ty.vercel.app";
+export const siteUrl = process.env.SITE_URL || "https://web-c-ng-ty.vercel.app";
 
 export function pageMetadata(locale: Locale): Metadata {
   const t = dictionaries[locale];
