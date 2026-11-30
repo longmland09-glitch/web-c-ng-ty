@@ -254,6 +254,7 @@ const en = {
     copied: "Copied",
   },
   footer: { rights: "All rights reserved." },
+  ui: {"trust": ["34 wire EDM machines", "27 CNC mills", "Keyence VR-6000 inspection", "STEP · IGES · DXF quotes"], "process": {"title": "From drawing to shipment in five steps", "intro": "Every job follows the same path, so you always know where your part is.", "steps": [["Upload drawing", "STEP, IGES, DXF, DWG or PDF, with material, quantity, tolerance and finish."], ["Engineer review", "We check datums, tolerances and use conditions, and choose the process."], ["Quote and lead time", "You receive a price and a delivery date for the part."], ["Machining", "On our own wire EDM, CNC milling, EDM drilling, sinker EDM, grinding and press."], ["Inspect and ship", "Parts are measured on the Keyence VR-6000 3D profiler before shipping."]], "cta": "Upload a drawing"}, "float": {"label": "Quick contact", "phone": "Call", "email": "Email", "quote": "Quote"}, "band": {"title": "Send a drawing, an engineer replies with price and lead time", "text": "Mon–Fri 08:00–18:00 · 07-7815377 · xm@xmit.com.tw", "cta": "Upload drawing for a quote"}},
 };
 
 export type Dict = typeof en;
@@ -493,6 +494,7 @@ const zhTW: Dict = {
     copied: "已複製",
   },
   footer: { rights: "版權所有。" },
+  ui: {"trust": ["34 台線切割", "27 台 CNC 銑床", "Keyence VR-6000 量測", "STEP · IGES · DXF 詢價"], "process": {"title": "從圖面到出貨，五步到位", "intro": "每一件工作都走同樣的流程，進度清楚透明。", "steps": [["上傳圖面", "STEP、IGES、DXF、DWG 或 PDF，附上材料、數量、公差與表面要求。"], ["工程師審圖", "確認加工基準、尺寸要求與使用條件，評估適合的製程。"], ["報價與交期", "回覆零件價格與預計交期。"], ["生產加工", "自有線切割、CNC 銑床、細孔放電、成形放電、磨床與沖床加工。"], ["量測出貨", "以 Keyence VR-6000 3D 光學輪廓儀量測後出貨。"]], "cta": "立即上傳圖面"}, "float": {"label": "快速聯繫", "phone": "電話", "email": "Email", "quote": "詢價"}, "band": {"title": "上傳圖面，工程師審圖後回覆報價與交期", "text": "週一至週五 08:00–18:00 · 07-7815377 · xm@xmit.com.tw", "cta": "上傳圖檔詢價"}},
 };
 
 const ja: Dict = {
@@ -730,6 +732,7 @@ const ja: Dict = {
     copied: "コピーしました",
   },
   footer: { rights: "All rights reserved." },
+  ui: {"trust": ["ワイヤー放電 34台", "CNCフライス 27台", "Keyence VR-6000 測定", "STEP · IGES · DXF で見積"], "process": {"title": "図面から出荷まで、5つのステップ", "intro": "すべての案件を同じ流れで進めるので、進捗が明確です。", "steps": [["図面アップロード", "STEP、IGES、DXF、DWG、PDF に材質・数量・公差・表面仕様を添えて。"], ["エンジニアが図面確認", "基準・公差・使用条件を確認し、最適な工法を検討します。"], ["見積と納期", "部品の価格と納期をご回答します。"], ["加工", "自社のワイヤー放電、CNCフライス、細穴放電、形彫放電、研削、プレスで加工。"], ["測定・出荷", "Keyence VR-6000 3D形状測定機で測定してから出荷します。"]], "cta": "図面をアップロード"}, "float": {"label": "お問い合わせ", "phone": "電話", "email": "メール", "quote": "見積"}, "band": {"title": "図面を送れば、エンジニアが価格と納期をご回答", "text": "月〜金 08:00–18:00 · +886-7-781-5377 · xm@xmit.com.tw", "cta": "図面をアップロードして見積"}},
 };
 
 const vi: Dict = {
@@ -968,6 +971,7 @@ const vi: Dict = {
     copied: "Đã chép",
   },
   footer: { rights: "Bảo lưu mọi quyền." },
+  ui: {"trust": ["34 máy cắt dây", "27 máy phay CNC", "Đo bằng Keyence VR-6000", "Báo giá từ STEP · IGES · DXF"], "process": {"title": "Từ bản vẽ đến giao hàng trong 5 bước", "intro": "Mọi đơn hàng đều theo cùng một quy trình, tiến độ luôn rõ ràng.", "steps": [["Gửi bản vẽ", "STEP, IGES, DXF, DWG hoặc PDF, kèm vật liệu, số lượng, dung sai và yêu cầu bề mặt."], ["Kỹ sư xem bản vẽ", "Kiểm tra chuẩn gia công, dung sai và điều kiện sử dụng, chọn phương án gia công."], ["Báo giá và thời gian giao", "Gửi giá và ngày giao dự kiến cho chi tiết."], ["Gia công", "Trên máy cắt dây, phay CNC, xung lỗ nhỏ, xung định hình, mài và dập của xưởng."], ["Đo và giao hàng", "Đo trên máy quét 3D Keyence VR-6000 trước khi giao."]], "cta": "Gửi bản vẽ ngay"}, "float": {"label": "Liên hệ nhanh", "phone": "Gọi", "email": "Email", "quote": "Báo giá"}, "band": {"title": "Gửi bản vẽ, kỹ sư sẽ báo giá và thời gian giao", "text": "Thứ 2–6 08:00–18:00 · +886-7-781-5377 · xm@xmit.com.tw", "cta": "Gửi bản vẽ để báo giá"}},
 };
 
 export const dictionaries: Record<Locale, Dict> = { en, "zh-tw": zhTW, ja, vi };

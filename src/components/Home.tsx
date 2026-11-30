@@ -13,6 +13,7 @@ import Fx from "./fx/Fx";
 import Backdrop from "./fx/Backdrop";
 import ProcessBackdrop from "./fx/ProcessBackdrop";
 import CopyButton from "./fx/CopyButton";
+import ContactRail from "./ContactRail";
 
 const photo = (id: string, i = 0) => machines.find((m) => m.id === id)!.photos[i].src;
 
@@ -36,9 +37,13 @@ export default function Home({ locale }: { locale: Locale }) {
         <section className="hero" aria-labelledby="hero-title">
           <div className="wrap hero-grid">
             <div className="hero-copy">
+              <p className="pill">
+                <span className="pill-dot" aria-hidden="true" />
+                {t.hero.kicker}
+              </p>
               <h1 id="hero-title" data-reveal>
                 <span>{t.hero.title1}</span>
-                <span className="accent">{t.hero.title2}</span>
+                <span className="accent grad-text">{t.hero.title2}</span>
               </h1>
               <p className="lead">{t.hero.lead}</p>
               <div className="actions">
@@ -51,25 +56,33 @@ export default function Home({ locale }: { locale: Locale }) {
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14" /></svg>
                 </a>
               </div>
+              <ul className="trust-bar">
+                {t.ui.trust.map((x) => (
+                  <li key={x}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>
+                    {x}
+                  </li>
+                ))}
+              </ul>
             </div>
             <Hero3D t={t.hero} />
           </div>
           <div className="wrap">
             <dl className="stats">
               <div>
-                <dd data-count="34">34</dd>
+                <dd className="grad-text" data-count="34">34</dd>
                 <dt>{t.hero.stats.wire}</dt>
               </div>
               <div>
-                <dd data-count="27">27</dd>
+                <dd className="grad-text" data-count="27">27</dd>
                 <dt>{t.hero.stats.mill}</dt>
               </div>
               <div>
-                <dd data-count="0.2" data-prefix="Ø" data-suffix=" mm">Ø0.2 mm</dd>
+                <dd className="grad-text" data-count="0.2" data-prefix="Ø" data-suffix=" mm">Ø0.2 mm</dd>
                 <dt>{t.hero.stats.hole}</dt>
               </div>
               <div>
-                <dd>{company.founded}</dd>
+                <dd className="grad-text">{company.founded}</dd>
                 <dt>{t.hero.stats.since}</dt>
               </div>
             </dl>
@@ -93,6 +106,7 @@ export default function Home({ locale }: { locale: Locale }) {
         <section id="cases" className="section" aria-labelledby="cases-title">
           <div className="wrap">
             <header className="sec-head">
+              <p className="eyebrow">CASE STUDIES</p>
               <h2 id="cases-title">{t.cases.title}</h2>
               <p>{t.cases.intro}</p>
             </header>
@@ -104,6 +118,7 @@ export default function Home({ locale }: { locale: Locale }) {
         <section id="machinery" className="section" aria-labelledby="mach-title">
           <div className="wrap">
             <header className="sec-head">
+              <p className="eyebrow">EQUIPMENT CENTER</p>
               <h2 id="mach-title">{t.machinery.title}</h2>
               <p>{t.machinery.intro}</p>
             </header>
@@ -115,6 +130,7 @@ export default function Home({ locale }: { locale: Locale }) {
         <section id="design3d" className="section design-section" aria-labelledby="d3-title">
           <div className="wrap">
             <header className="sec-head">
+              <p className="eyebrow">3D DESIGN</p>
               <h2 id="d3-title">{t.design.title}</h2>
               <p>{t.design.intro}</p>
             </header>
@@ -126,6 +142,7 @@ export default function Home({ locale }: { locale: Locale }) {
         <section id="capabilities" className="section" aria-labelledby="cap-title">
           <div className="wrap">
             <header className="sec-head">
+              <p className="eyebrow">CAPABILITIES</p>
               <h2 id="cap-title">{t.services.title}</h2>
               <p>{t.services.intro}</p>
             </header>
@@ -147,10 +164,35 @@ export default function Home({ locale }: { locale: Locale }) {
           </div>
         </section>
 
+        {/* ───── Process ───── */}
+        <section id="process" className="section" aria-labelledby="proc-title">
+          <div className="wrap">
+            <header className="sec-head">
+              <p className="eyebrow">SERVICE PROCESS</p>
+              <h2 id="proc-title">{t.ui.process.title}</h2>
+              <p>{t.ui.process.intro}</p>
+            </header>
+            <ol className="process" data-draw>
+              {t.ui.process.steps.map(([title, text], i) => (
+                <li key={title} className="spot">
+                  <span className="process-no grad-text">{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ol>
+            <a className="btn btn-primary process-cta" href="#rfq">
+              {t.ui.process.cta}
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+          </div>
+        </section>
+
         {/* ───── RFQ ───── */}
         <section id="rfq" className="section rfq-section" aria-labelledby="rfq-title">
           <div className="wrap rfq-grid">
             <header className="sec-head rfq-head">
+              <p className="eyebrow">RFQ · DRAWING UPLOAD</p>
               <h2 id="rfq-title">{t.rfq.title}</h2>
               <p>{t.rfq.intro}</p>
               <ul className="formats" aria-label={t.rfq.accepted}>
@@ -167,6 +209,7 @@ export default function Home({ locale }: { locale: Locale }) {
         <section id="about" className="section about" aria-labelledby="about-title">
           <div className="wrap about-grid">
             <div>
+              <p className="eyebrow">ABOUT XINMIAO</p>
               <h2 id="about-title">{t.about.title}</h2>
               {t.about.body.map((p) => (
                 <p key={p} className="about-p">
@@ -204,6 +247,7 @@ export default function Home({ locale }: { locale: Locale }) {
         <section id="contact" className="section contact" aria-labelledby="contact-title">
           <div className="wrap contact-grid">
             <div>
+              <p className="eyebrow">CONTACT</p>
               <h2 id="contact-title">{t.contact.title}</h2>
               <dl className="contact-list">
                 <div>
@@ -256,7 +300,38 @@ export default function Home({ locale }: { locale: Locale }) {
             </div>
           </div>
         </section>
+        {/* ───── Closing call to action ───── */}
+        <section className="cta-band" aria-labelledby="band-title">
+          <div className="wrap cta-band-inner">
+            <dl className="band-facts">
+              <div>
+                <dt className="grad-text">34</dt>
+                <dd>{t.hero.stats.wire}</dd>
+              </div>
+              <div>
+                <dt className="grad-text">27</dt>
+                <dd>{t.hero.stats.mill}</dd>
+              </div>
+              <div>
+                <dt className="grad-text">Ø0.2</dt>
+                <dd>{t.hero.stats.hole}</dd>
+              </div>
+              <div>
+                <dt className="grad-text">VR-6000</dt>
+                <dd>Keyence 3D</dd>
+              </div>
+            </dl>
+            <div className="band-cta">
+              <h2 id="band-title">{t.ui.band.title}</h2>
+              <p>{t.ui.band.text}</p>
+              <a className="btn btn-primary btn-star" href="#rfq">
+                {t.ui.band.cta}
+              </a>
+            </div>
+          </div>
+        </section>
       </main>
+      <ContactRail t={t.ui.float} />
       <Footer t={t} />
       <Fx />
     </>
