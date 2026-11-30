@@ -12,6 +12,10 @@ export default function Footer({ t }: { t: Dict }) {
           <a className="footer-link" href="/cnc-machining-kaohsiung/" lang="zh-Hant-TW">
             高雄 CNC 精密加工指南
           </a>
+          {" · "}
+          <a className="footer-link" href="/articles/" lang="zh-Hant-TW">
+            技術專欄
+          </a>
         </p>
         <p>
           © {new Date().getFullYear()} {company.short}. {t.footer.rights}

@@ -4,7 +4,34 @@
  * The FAQ answers are written to be quoted on their own by search and AI answer engines (GEO).
  */
 
-export const guide = {
+export type GuideBlock =
+  | { p: string }
+  | { h3: string }
+  | { ul: string[] }
+  | { ol: [string, string][] };
+
+export type Article = {
+  slug: string;
+  /** URL path, with leading and trailing slash */
+  path: string;
+  title: string;
+  h1: string;
+  description: string;
+  keywords: string[];
+  published: string;
+  modified: string;
+  breadcrumb: string;
+  summary: string[];
+  intro: string[];
+  sections: { id: string; h2: string; blocks: GuideBlock[] }[];
+  table?: { id: string; h2: string; head: [string, string]; rows: [string, string][] };
+  faqTitle: string;
+  faq: { q: string; a: string }[];
+  contact: { h2: string; body: string[]; cta: string };
+};
+
+export const guide: Article = {
+  path: "/cnc-machining-kaohsiung/",
   slug: "cnc-machining-kaohsiung",
   title: "高雄 CNC 精密加工與客製化治具解決方案｜芯淼國際",
   h1: "高雄 CNC 精密加工與客製化治具解決方案",
@@ -201,10 +228,4 @@ export const guide = {
     ],
     cta: "上傳圖面詢價",
   },
-} as const;
-
-export type GuideBlock =
-  | { p: string }
-  | { h3: string }
-  | { ul: readonly string[] }
-  | { ol: readonly (readonly [string, string])[] };
+};

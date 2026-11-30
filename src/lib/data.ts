@@ -23,6 +23,11 @@ export const company = {
    * list is empty and the certificate block is hidden. Add entries such as
    * { name: "ISO 9001:2015", issuer: "SGS", id: "TW23/00000" } when available.
    */
+  /**
+   * Company LINE ID (e.g. "@xinmiao"). Empty = the LINE button is hidden.
+   * Fill in when the company's official LINE account is known.
+   */
+  line: "",
   certifications: [] as { name: string; issuer: string; id?: string }[],
 };
 

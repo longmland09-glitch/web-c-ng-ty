@@ -14,6 +14,7 @@ import Backdrop from "./fx/Backdrop";
 import ProcessBackdrop from "./fx/ProcessBackdrop";
 import CopyButton from "./fx/CopyButton";
 import ContactRail from "./ContactRail";
+import { articles } from "@/lib/articles";
 
 const photo = (id: string, i = 0) => machines.find((m) => m.id === id)!.photos[i].src;
 
@@ -122,7 +123,38 @@ export default function Home({ locale }: { locale: Locale }) {
               <h2 id="mach-title">{t.machinery.title}</h2>
               <p>{t.machinery.intro}</p>
             </header>
-            <Machinery t={t.machinery} cases={t.cases} captions={t.captions} />
+            <Machinery t={t.machinery} f={t.ui.filter} cases={t.cases} captions={t.captions} />
+          </div>
+        </section>
+
+        {/* ───── Workshop: real photos and video ───── */}
+        <section id="workshop" className="section" aria-labelledby="ws-title">
+          <div className="wrap">
+            <header className="sec-head">
+              <p className="eyebrow">WORKSHOP · REAL PHOTOS</p>
+              <h2 id="ws-title">{t.ui.workshop.title}</h2>
+              <p>{t.ui.workshop.intro}</p>
+            </header>
+            <ul className="workshop">
+              <li className="ws-video">
+                <figure>
+                  <video src="/videos/wire-edm.mp4" poster="/images/wire-edm-video-poster.webp" autoPlay muted loop playsInline preload="metadata" aria-label={t.ui.workshop.video} />
+                  <figcaption>{t.ui.workshop.video}</figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure>
+                  <img src="/images/wire-edm-real.webp" alt={t.ui.workshop.photo} loading="lazy" decoding="async" width={844} height={1125} />
+                  <figcaption>{t.ui.workshop.photo}</figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure>
+                  <img src="/images/vacuum-base-real.webp" alt={t.ui.workshop.part} loading="lazy" decoding="async" />
+                  <figcaption>{t.ui.workshop.part}</figcaption>
+                </figure>
+              </li>
+            </ul>
           </div>
         </section>
 
@@ -202,6 +234,33 @@ export default function Home({ locale }: { locale: Locale }) {
               </ul>
             </header>
             <RfqForm t={t.rfq} locale={locale} />
+          </div>
+        </section>
+
+        {/* ───── Knowledge base (Traditional Chinese articles) ───── */}
+        <section id="articles" className="section" aria-labelledby="art-title">
+          <div className="wrap">
+            <header className="sec-head">
+              <p className="eyebrow">KNOWLEDGE BASE</p>
+              <h2 id="art-title">{t.ui.articles.title}</h2>
+              <p>{t.ui.articles.intro}</p>
+            </header>
+            <ul className="article-grid">
+              {articles.slice(1, 4).map((a) => (
+                <li key={a.slug}>
+                  <a className="article-card spot" href={a.path} lang="zh-Hant-TW">
+                    <time dateTime={a.published}>{a.published}</time>
+                    <h3>{a.h1}</h3>
+                    <p>{a.summary[0]}</p>
+                    <span className="article-more">{t.ui.articles.read} →</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a className="btn btn-ghost process-cta" href="/articles/">
+              {t.ui.articles.more}
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
           </div>
         </section>
 

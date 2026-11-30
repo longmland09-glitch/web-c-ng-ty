@@ -2684,3 +2684,140 @@ body::after {
     animation: none;
   }
 }
+
+/* ═════════ Workshop photos, knowledge base, related articles ═════════ */
+.workshop {
+  display: grid;
+  gap: 14px;
+}
+@media (min-width: 760px) {
+  .workshop {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.workshop figure {
+  margin: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-l);
+  overflow: hidden;
+  background-color: rgba(27, 30, 34, 0.78);
+  backdrop-filter: blur(10px);
+}
+.workshop video,
+.workshop img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: #0b0c0d;
+}
+.workshop figcaption {
+  padding: 12px 16px 14px;
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+.ws-video figure {
+  position: relative;
+}
+.ws-video figure::before {
+  content: "LIVE";
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #d4202a;
+  color: #fff;
+  font: 600 0.7rem / 1.4 var(--display);
+  letter-spacing: 0.12em;
+}
+.article-grid {
+  display: grid;
+  gap: 14px;
+}
+@media (min-width: 760px) {
+  .article-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.article-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  padding: 22px 22px 20px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-l);
+  background-color: rgba(27, 30, 34, 0.78);
+  backdrop-filter: blur(10px);
+  color: var(--text);
+  transition: border-color 160ms var(--ease), transform 160ms var(--ease);
+}
+.article-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.article-card time {
+  color: var(--accent-2);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+}
+.article-card h2,
+.article-card h3 {
+  font-size: 1.15rem;
+  line-height: 1.45;
+}
+.article-card p {
+  color: var(--text-2);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  flex: 1;
+}
+.article-more {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.articles-h1 {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+}
+.guide-related {
+  margin-top: 48px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-2);
+}
+.guide-related ul {
+  list-style: none !important;
+  padding: 0 !important;
+  display: grid;
+  gap: 8px;
+}
+.guide-related a {
+  color: var(--accent-2);
+}
+.rail-line {
+  background: linear-gradient(140deg, #22c55e, #06a144);
+}
+.workshop img {
+  height: auto;
+}
+.guide .article-grid {
+  list-style: none;
+  padding: 0;
+}
+.guide .article-card h2 {
+  margin: 0;
+  padding: 0;
+  font: 600 1.15rem / 1.45 var(--body);
+}
+.guide .article-card p {
+  margin: 0;
+}
+.guide .guide-toc ol {
+  list-style: none;
+  padding-left: 0;
+}

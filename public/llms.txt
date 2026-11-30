@@ -14,6 +14,12 @@
 ## 主要頁面
 - [首頁（繁體中文）](https://web-c-ng-ty.vercel.app/): 產品實績、公司設備、3D 設計、線上 3D 詢價、公司簡介與聯絡方式
 - [高雄 CNC 精密加工與客製化治具解決方案](https://web-c-ng-ty.vercel.app/cnc-machining-kaohsiung/): 服務說明、選擇加工廠的評估要點、服務總覽與常見問題
+- [技術專欄](https://web-c-ng-ty.vercel.app/articles/): 精密加工與治具設計文章列表
+- [線切割加工費用怎麼算？影響報價的 7 個因素](https://web-c-ng-ty.vercel.app/articles/wire-edm-cost/)
+- [IC 載具與 SMT 載具材料怎麼選？](https://web-c-ng-ty.vercel.app/articles/ic-carrier-material/)
+- [真空吸嘴與真空吸盤設計要點](https://web-c-ng-ty.vercel.app/articles/vacuum-nozzle-design/)
+- [線切割、CNC 銑削、放電加工怎麼選？](https://web-c-ng-ty.vercel.app/articles/wire-edm-vs-cnc-milling-vs-edm/)
+- [CNC／線切割詢價前要準備什麼？](https://web-c-ng-ty.vercel.app/articles/rfq-drawing-checklist/)
 - [English](https://web-c-ng-ty.vercel.app/en/)
 - [日本語](https://web-c-ng-ty.vercel.app/ja/)
 - [Tiếng Việt](https://web-c-ng-ty.vercel.app/vi/)

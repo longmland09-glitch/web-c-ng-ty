@@ -1,14 +1,32 @@
+"use client";
+
+import { useState } from "react";
 import type { Dict } from "@/lib/i18n";
 import { fill } from "@/lib/i18n";
 import { company, machines, statedUnits } from "@/lib/data";
 import Gallery from "./Gallery";
 import MachineStage from "./MachineStage";
 
-export default function Machinery({ t, cases, captions }: { t: Dict["machinery"]; cases: Dict["cases"]; captions: Dict["captions"] }) {
+const kinds = { wire: "edm", drill: "edm", sinker: "edm", milling: "cutting", grinding: "cutting", press: "press", inspection: "inspection" } as const;
+type Kind = "all" | (typeof kinds)[keyof typeof kinds];
+
+export default function Machinery({ t, f, cases, captions }: { t: Dict["machinery"]; f: Dict["ui"]["filter"]; cases: Dict["cases"]; captions: Dict["captions"] }) {
+  const [kind, setKind] = useState<Kind>("all");
+  const kindOf = (id: string) => kinds[id as keyof typeof kinds];
+  const shown = machines.filter((m) => kind === "all" || kindOf(m.id) === kind);
+  const options: Kind[] = ["all", "edm", "cutting", "press", "inspection"];
   return (
     <>
-      <ul className="showcase">
-        {machines.map((m) => {
+      <div className="filters" role="group" aria-label={f.label}>
+        {options.map((k) => (
+          <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)}>
+            {f[k]}
+            <span className="count">{machines.filter((m) => k === "all" || kindOf(m.id) === k).length}</span>
+          </button>
+        ))}
+      </div>
+      <ul className="showcase" aria-live="polite">
+        {shown.map((m) => {
           const slides = m.photos.map((ph) => ({ src: ph.src, caption: ph.caption ? captions[ph.caption] : t.groups[m.id] }));
           return (
             <li key={m.id} className="show-card">
@@ -45,7 +63,7 @@ export default function Machinery({ t, cases, captions }: { t: Dict["machinery"]
           <span role="columnheader">{t.cols.travel}</span>
           <span role="columnheader">{t.cols.notes}</span>
         </div>
-        {machines.map((m) => {
+        {shown.map((m) => {
           return (
             <div className="mach-group" role="rowgroup" key={m.id}>
               {m.models.map((md, k) => (

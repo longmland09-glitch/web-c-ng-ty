@@ -11,6 +11,14 @@ export default function ContactRail({ t }: { t: Dict["ui"]["float"] }) {
         </svg>
         <span>{t.phone}</span>
       </a>
+      {company.line && (
+        <a href={`https://line.me/R/ti/p/${encodeURIComponent(company.line)}`} className="rail-line" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4C7 4 3 7.2 3 11.2c0 3.5 3.1 6.4 7.3 7.1.6.1.4 1.3.3 2 0 .3.2.4.5.3 2.6-1.4 6.9-4.2 7.9-6.4.6-1 1-2 1-3C20 7.2 17 4 12 4" />
+          </svg>
+          <span>LINE</span>
+        </a>
+      )}
       <a href={`mailto:${company.email}`} className="rail-mail">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M3 6h18v12H3zM3 7l9 6 9-6" />
