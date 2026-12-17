@@ -22,7 +22,7 @@ const en = {
   meta: {
     title: "Xinmiao International — Wire EDM, CNC & Semiconductor Fixtures | Kaohsiung, Taiwan",
     description:
-      "Precision wire EDM, CNC milling, small-hole and sinker EDM for IC/SMT carriers, vacuum nozzles, magazines, dies and custom automation. 34 wire EDM and 27 CNC machines in Kaohsiung, Taiwan. Upload STEP, IGES or DXF for a quote.",
+      "Wire EDM, CNC milling and EDM for IC/SMT carriers, vacuum nozzles, dies and automation. 34 wire EDM + 27 CNC machines in Kaohsiung, Taiwan. Upload STEP/DXF for a quote.",
   },
   nav: {
     about: "Company",
@@ -739,7 +739,7 @@ const vi: Dict = {
   meta: {
     title: "Xinmiao International — Cắt dây EDM, gia công CNC và đồ gá bán dẫn | Cao Hùng, Đài Loan",
     description:
-      "Gia công chính xác bằng cắt dây EDM, phay CNC, xung điện lỗ nhỏ và xung điện tạo hình cho đồ gá IC/SMT, đầu hút chân không, hộp magazine, khuôn dập và thiết bị tự động hóa. 34 máy cắt dây và 27 máy phay CNC tại Cao Hùng. Tải file STEP, IGES, DXF để nhận báo giá.",
+      "Cắt dây EDM, phay CNC, xung điện cho đồ gá IC/SMT, đầu hút chân không, khuôn dập. 34 máy cắt dây, 27 máy CNC tại Cao Hùng, Đài Loan. Gửi file STEP/DXF để báo giá.",
   },
   nav: {
     about: "Công ty",
